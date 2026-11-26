@@ -1,20 +1,64 @@
 {% load static %}
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="{% static 'css/output.css' %}">
-    <title>{% block title %} base title {% endblock %} </title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Shri Maharudra Agency{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  {# Replace this line with however your Tailwind CSS is already included #}
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+
+  <style>
+    body { font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; }
+  </style>
 </head>
-<body>
-<nav></nav>
-<main>
-    {% block content %}
-    <h1>Nothing to show right now</h1>
-    {% endblock %}
-</main>
-<footer></footer>
+
+<body class="bg-white text-slate-800 antialiased">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+
+  {# ───────── Navbar ───────── #}
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
+
+      {# Logo (left) #}
+      <a href="/" class="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2">
+        {# Logo placeholder: 40 × 40 #}
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700 text-xs font-bold text-white" aria-hidden="true">40×40</span>
+        <span class="text-lg font-bold tracking-tight text-slate-900">Shri Maharudra Agency</span>
+      </a>
+
+      {# Search (right) #}
+      <form action="/search/" method="get" role="search" class="order-last w-full sm:order-none sm:w-auto sm:min-w-[22rem]">
+        <label for="site-search" class="sr-only">Search medicines and products</label>
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="9" cy="9" r="6"/><path d="m14 14 3.5 3.5" stroke-linecap="round"/>
+          </svg>
+          <input id="site-search" name="q" type="search" placeholder="Search medicines, brands, salts"
+                 class="w-full rounded-full border-2 border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm placeholder:text-slate-500 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-teal-600/15">
+        </div>
+      </form>
+
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {# ───────── Footer ───────── #}
+  <footer class="mt-16 bg-slate-900 text-slate-400">
+    <div class="mx-auto max-w-7xl px-4 py-10 text-sm sm:px-6 lg:px-8">
+      © {% now "Y" %} Shri Maharudra Agency
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
 </body>
 </html>
