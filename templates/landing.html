@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{# ───────── Hero: New arrivals carousel ───────── #}
+<section aria-label="New arrivals" data-carousel class="relative overflow-hidden rounded-b-[2.5rem] bg-amber-400 text-amber-950 sm:rounded-b-[3.5rem]">
+
+  {# Decorative shapes #}
+  <div class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-amber-300/70" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-32 right-1/4 h-96 w-96 rounded-full bg-amber-500/40" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute right-8 top-8 h-24 w-24 rounded-full border-[1rem] border-white/30" aria-hidden="true"></div>
+
+  <div data-track tabindex="0" aria-live="polite"
+       class="relative flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-amber-950/30">
+
+    {% for p in new_arrivals %}
+    <article class="w-full shrink-0 snap-center">
+      <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-24 pt-6 sm:px-6 sm:pt-12 md:grid-cols-2 md:gap-12 lg:px-8">
+
+        {# Image: offset block behind, tilted frame in front #}
+        <div class="relative mx-auto w-full max-w-sm md:order-2 md:max-w-lg">
+          <div class="absolute inset-0 translate-x-4 translate-y-4 rotate-3 rounded-[2rem] bg-slate-900" aria-hidden="true"></div>
+          <div class="relative -rotate-2 overflow-hidden rounded-[2rem] bg-white p-3 shadow-2xl shadow-amber-900/30">
+            {% if p.image %}
+              <img src="{{ p.image }}" alt="" width="640" height="480" class="aspect-[4/3] w-full rounded-3xl object-cover">
+            {% else %}
+              <div class="flex aspect-[4/3] w-full items-center justify-center rounded-3xl bg-amber-50 text-lg font-semibold text-amber-900/50" aria-hidden="true">640×480</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="md:order-1">
+
+          {# Group 1: identity #}
+          <span class="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-1 text-sm font-bold text-amber-300">
+            <span class="h-2 w-2 rounded-full bg-amber-300" aria-hidden="true"></span>Just arrived
+          </span>
+          <h2 class="mt-4 text-[clamp(2rem,8vw,3.75rem)] font-extrabold leading-[1.05] tracking-tight">{{ p.name }}</h2>
+          <p class="mt-2 text-base text-amber-900 sm:text-lg">{{ p.type }} by {{ p.company }}</p>
+          <ul class="mt-4 flex flex-wrap gap-2" aria-label="Available sizes">
+            {% for size in p.sizes %}
+              <li class="rounded-full border border-amber-950/30 px-3 py-1 text-sm font-medium text-amber-950">{{ size }}</li>
+            {% endfor %}
+          </ul>
+
+          {# Group 2: commercials #}
+          <dl class="mt-8 flex flex-wrap items-end gap-x-6 gap-y-2">
+            <div>
+              <dt class="text-sm text-amber-900">Rate</dt>
+              <dd class="text-2xl font-extrabold">₹{{ p.rate }}</dd>
+            </div>
+            <div>
+              <dt class="text-sm text-amber-900">MRP</dt>
+              <dd class="text-2xl font-extrabold">₹{{ p.mrp }}</dd>
+            </div>
+            <div>
+              <dt class="text-sm text-amber-900">Margin</dt>
+              <dd class="text-2xl font-extrabold text-emerald-900">{{ p.margin }}%</dd>
+            </div>
+          </dl>
+          {% if p.scheme %}
+            <p class="mt-4 inline-block rounded-xl bg-slate-900 px-3 py-2 text-sm font-bold text-amber-300">Scheme {{ p.scheme }}</p>
+          {% endif %}
+
+          {# Group 3: action #}
+          <a href="{{ p.url|default:'#' }}"
+             class="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-slate-900 px-6 font-bold text-white hover:bg-slate-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-950/30">
+            View product
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {# Controls #}
+  <div class="absolute inset-x-0 bottom-6 mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <p class="rounded-full bg-amber-950/10 px-4 py-2 text-sm font-semibold"><span data-counter>1 / {{ new_arrivals|length }}</span></p>
+    <div class="flex gap-2">
+      <button type="button" data-prev aria-label="Previous"
+              class="flex h-12 w-12 items-center justify-center rounded-full bg-amber-950/10 hover:bg-amber-950/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-950/30">
+        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m12 5-5 5 5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" data-next aria-label="Next"
+              class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-900 text-amber-300 hover:bg-slate-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-950/30">
+        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m8 5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+{# ───────── Product listing ───────── #}
+<section aria-labelledby="browse-heading" class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+
+  {# Page-level heading + filter (top right) #}
+  <div class="flex items-center justify-between gap-4">
+    <h2 id="browse-heading" class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Browse products</h2>
+
+    <details data-dropdown class="relative">
+      <summary class="flex h-11 cursor-pointer list-none items-center gap-2 rounded-full bg-amber-400 px-4 text-sm font-semibold text-amber-950 hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50 [&::-webkit-details-marker]:hidden">
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M6 10h8M9 15h2" stroke-linecap="round"/></svg>
+        {% if group_by == "type" %}Type wise{% else %}Company wise{% endif %}
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+
+      <ul class="absolute right-0 z-30 mt-2 w-52 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+        <li>
+          <a href="?group=company" class="flex h-11 items-center justify-between rounded-xl px-3 text-sm hover:bg-amber-50 {% if group_by != 'type' %}bg-amber-50 font-semibold text-amber-900{% else %}text-slate-700{% endif %}">
+            Company wise
+            {% if group_by != "type" %}<span aria-hidden="true">✓</span>{% endif %}
+          </a>
+        </li>
+        <li>
+          <a href="?group=type" class="flex h-11 items-center justify-between rounded-xl px-3 text-sm hover:bg-amber-50 {% if group_by == 'type' %}bg-amber-50 font-semibold text-amber-900{% else %}text-slate-700{% endif %}">
+            Type wise
+            {% if group_by == "type" %}<span aria-hidden="true">✓</span>{% endif %}
+          </a>
+        </li>
+      </ul>
+    </details>
+  </div>
+
+  {# One block per group: heading + quiet "See more", then 4 products #}
+  <div class="mt-8 space-y-12 sm:space-y-16">
+    {% for group in groups %}
+    <div>
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold
+            {% if group.tone == 'violet' %}bg-violet-200 text-violet-900
+            {% elif group.tone == 'sky' %}bg-sky-200 text-sky-900
+            {% elif group.tone == 'rose' %}bg-rose-200 text-rose-900
+            {% else %}bg-teal-200 text-teal-900{% endif %}" aria-hidden="true">{{ group.title|slice:":1" }}</span>
+          <h3 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">{{ group.title }}</h3>
+        </div>
+        <a href="{{ group.see_more_url|default:'#' }}"
+           class="-mr-2 inline-flex h-11 items-center gap-1 rounded-xl px-2 text-sm font-semibold text-amber-800 hover:text-amber-950 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+          See more<span class="sr-only"> in {{ group.title }}</span>
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m8 5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-6">
+        {% for p in group.products|slice:":4" %}
+          {% include "components/product_card.html" with p=p %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</section>
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+  // Carousel: scroll-snap track + prev/next + counter
+  document.querySelectorAll('[data-carousel]').forEach(function (root) {
+    var track = root.querySelector('[data-track]');
+    var counter = root.querySelector('[data-counter]');
+    var total = track.children.length;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function index() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function goTo(i) {
+      i = (i + total) % total;
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+    }
+
+    root.querySelector('[data-prev]').addEventListener('click', function () { goTo(index() - 1); });
+    root.querySelector('[data-next]').addEventListener('click', function () { goTo(index() + 1); });
+    track.addEventListener('scroll', function () { counter.textContent = (index() + 1) + ' / ' + total; });
+  });
+
+  // Filter dropdown: close on outside click or Escape
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('[data-dropdown][open]').forEach(function (d) {
+      if (!d.contains(e.target)) d.removeAttribute('open');
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('[data-dropdown][open]').forEach(function (d) { d.removeAttribute('open'); });
+  });
+</script>
+{% endblock %}
