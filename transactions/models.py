@@ -1,4 +1,3 @@
-from django.contrib.gis.geos.prototypes.errcheck import free
 from django.db import models
 from products.models import Product
 import math, decimal
