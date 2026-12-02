@@ -1,4 +1,7 @@
 from django.db import models
+from django.db.models import Sum
+
+#TODO sales Men
 
 # Create your models here.
 class Company(models.Model):
@@ -14,14 +17,21 @@ class Company(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
 class HSN(models.Model):
-    number = models.IntegerField()
-    gst = models.IntegerField()
+    GST_CHOICES =[
+        (0, 0),
+        (5, 5),
+        (12, 12),
+        (18, 18),
+        (24, 24)
+    ]
+    number = models.IntegerField(unique=True)
+    gst = models.IntegerField(choices=GST_CHOICES, default=5)
 
     def __str__(self):
         return str(self.number)
 
     def get_gst(self):
-        return f"{self.gst}%"
+        return self.gst
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -52,10 +62,24 @@ class Product(models.Model):
 
     @property
     def gst(self):
-        return f"{self.hsn.get_gst()}"
+        return f"{self.hsn.gst}%"
+
+    def quantity (self):
+        return self.Batch.aggregate(total = Sum("BatchItems__quantity"))['total'] or 0
+
 
 class Image(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, null=True)
     image = models.ImageField(upload_to='products_images/')
     is_primary = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+
+class Batch (models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='Batch')
+    batch = models.CharField(max_length=100, unique=True)
+    Expiry_date = models.DateField()
+    Manufacture_date = models.DateField(blank=True, null=True)
+    Mrp = models.DecimalField(max_digits=10, decimal_places=2)
+
+    def __str__(self):
+        return self.batch

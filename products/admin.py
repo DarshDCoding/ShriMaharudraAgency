@@ -1,11 +1,11 @@
 from django.contrib import admin
 
-from products.models import Product, HSN, Company, Type, Image
+from products.models import Product, HSN, Company, Type, Image, Batch
 
 # Register your models here.
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'company', 'packing','type', 'hsn', 'gst')
+    list_display = ('name', 'packing', 'quantity', 'type', 'hsn', 'gst', 'company')
 
 @admin.register(HSN)
 class HSNAdmin(admin.ModelAdmin):
@@ -22,3 +22,7 @@ class TypeAdmin(admin.ModelAdmin):
 @admin.register(Image)
 class ImageAdmin(admin.ModelAdmin):
     list_display = ('product', 'is_primary', 'created_at')
+
+@admin.register(Batch)
+class BatchAdmin(admin.ModelAdmin):
+    list_display = ('batch', 'product', 'Expiry_date', 'Mrp')
