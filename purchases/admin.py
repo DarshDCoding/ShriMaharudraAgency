@@ -8,7 +8,7 @@ class CreditorAdmin(admin.ModelAdmin):
 
 @admin.register(PurchaseInvoice)
 class PurchaseInvoiceAdmin(admin.ModelAdmin):
-    list_display = ('purchase_code','date','creditor','amount', 'balance' , 'due_in', 'due', 'is_paid' )
+    list_display = ('purchase_code','date','creditor','amount', 'supplier_total', 'difference', 'balance' , 'due_in', 'due', 'is_paid' )
 
 @admin.register(PurchasePayment)
 class PurchasePaymentAdmin(admin.ModelAdmin):

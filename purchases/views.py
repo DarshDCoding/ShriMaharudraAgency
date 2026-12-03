@@ -5,4 +5,5 @@ from django.http import HttpResponse
 def purchase_list(request):
     return HttpResponse("Purchase List")
 
-
+def product_form(request):
+    return render(request, "Product_form.html")

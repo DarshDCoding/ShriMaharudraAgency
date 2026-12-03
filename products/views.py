@@ -5,3 +5,6 @@ from django.http import HttpResponse
 
 def products(request):
     return HttpResponse("This is the products page")
+
+def product_form(request):
+    return render(request, "Product_form.html")

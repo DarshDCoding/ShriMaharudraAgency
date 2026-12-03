@@ -33,10 +33,15 @@ class PurchaseInvoice(models.Model):
     purchase_code = models.CharField(max_length=20)
     creditor = models.ForeignKey(Creditor, on_delete=models.CASCADE, related_name='PurchaseInvoice', null=True)
     is_paid = models.BooleanField(default=False)
+    supplier_total = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     @property
     def amount(self):
         return round(sum((item.amount for item in self.BatchItems.all()), decimal.Decimal(0)),0)
+
+    @property
+    def difference(self):
+        return abs(self.amount - self.supplier_total)
 
     @property
     def balance(self):
@@ -110,13 +115,13 @@ class BatchItem (models.Model):
             return {"unit_scheme":f"{unit_quantity}+{unit_free_quantity}", "unit_quantity": unit_quantity, "free_quantity": unit_free_quantity, 'scheme_percent':scheme_percent, 'scheme_percentage_multiplier':scheme_percent_multiplier}
         return {"unit_scheme":"", "unit_quantity":quantity, "free_quantity": 0, 'scheme_percent':0, 'scheme_percentage_multiplier':0}
 
-    def cost (self):
+    def cost (self, rounded =False  ):
         purchase_amount = self.purchase_amount
         step1 = purchase_amount - (purchase_amount*self.unit_scheme()['scheme_percentage_multiplier'])
         step2 = step1 - (step1 * decimal.Decimal(self.discount_percent/100))
         step3 = step2 - (step2 * decimal.Decimal(self.scheme_percent/100))
         step4 = step3 + (step3 * decimal.Decimal(self.batch.product.hsn.gst/100))
-        return round(step4,2)
+        return round(step4,2) if rounded else step4
 
     @property
     def amount (self):

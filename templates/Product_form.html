@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+
+  <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Add product</h1>
+
+  <form id="product-form" class="mt-8 space-y-8" novalidate>
+    <input type="hidden" name="primary_index" id="primary-index" value="0">
+
+    <!-- Details -->
+    <section class="rounded-3xl border border-slate-200 bg-white p-4 sm:p-6">
+      <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Details</h2>
+
+      <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label for="id_name" class="text-sm font-semibold text-slate-700">Product name</label>
+          <input id="id_name" name="name" type="text" maxlength="200" required
+                 class="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+        </div>
+
+        <div>
+          <label for="id_packing" class="text-sm font-semibold text-slate-700">Packing</label>
+          <input id="id_packing" name="packing" type="text" maxlength="50" required
+                 class="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+        </div>
+
+        <div>
+          <label for="id_units" class="text-sm font-semibold text-slate-700">Units</label>
+          <input id="id_units" name="units" type="text" maxlength="50" required
+                 class="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+        </div>
+
+        <!-- Company -->
+        <div>
+          <label for="id_company" class="text-sm font-semibold text-slate-700">Company</label>
+          <div class="mt-2 flex items-center gap-2">
+            <select id="id_company" name="company" required
+                    class="h-12 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+              <option value="">Select company</option>
+            </select>
+            <button type="button" data-open="dlg-company" aria-label="Add new company"
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-400 text-2xl font-semibold text-amber-950 hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">+</button>
+          </div>
+        </div>
+
+        <!-- HSN -->
+        <div>
+          <label for="id_hsn" class="text-sm font-semibold text-slate-700">HSN</label>
+          <div class="mt-2 flex items-center gap-2">
+            <select id="id_hsn" name="hsn" required
+                    class="h-12 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+              <option value="">Select HSN</option>
+            </select>
+            <button type="button" data-open="dlg-hsn" aria-label="Add new HSN"
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-400 text-2xl font-semibold text-amber-950 hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">+</button>
+          </div>
+        </div>
+
+        <!-- Type -->
+        <div>
+          <label for="id_type" class="text-sm font-semibold text-slate-700">Type</label>
+          <div class="mt-2 flex items-center gap-2">
+            <select id="id_type" name="type" required
+                    class="h-12 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+              <option value="">Select type</option>
+            </select>
+            <button type="button" data-open="dlg-type" aria-label="Add new type"
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-400 text-2xl font-semibold text-amber-950 hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">+</button>
+          </div>
+        </div>
+
+        <div class="flex items-end">
+          <label class="flex h-12 cursor-pointer items-center gap-3 text-sm font-semibold text-slate-700">
+            <input type="checkbox" name="is_available" checked class="h-6 w-6 accent-amber-500">
+            Available for sale
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Images -->
+    <section class="rounded-3xl border border-slate-200 bg-white p-4 sm:p-6">
+      <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Images</h2>
+      <p class="mt-1 text-xs text-slate-500">Add at least one image. Pick one as the primary image.</p>
+
+      <label for="id_images"
+             class="mt-4 flex h-32 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 text-center hover:bg-amber-50 focus-within:ring-4 focus-within:ring-amber-500/50">
+        <span class="text-sm font-semibold text-slate-900">Tap to add images</span>
+        <span class="text-xs text-slate-500">You can select more than one</span>
+        <input id="id_images" name="images" type="file" accept="image/*" multiple class="sr-only">
+      </label>
+
+      <p id="image-error" role="alert" class="mt-2 hidden text-sm font-semibold text-red-700">
+        Error: add at least one image before saving.
+      </p>
+
+      <ul id="preview-grid" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"></ul>
+    </section>
+
+    <p id="saved-note" role="status" class="hidden text-right text-sm font-semibold text-emerald-700">Done: product is ready to save.</p>
+    <div class="flex items-center justify-end gap-2">
+      <a href="#"
+         class="flex h-11 items-center px-2 text-sm font-semibold text-amber-800 hover:text-amber-950 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">Cancel</a>
+      <button type="submit"
+              class="h-11 rounded-full bg-amber-400 px-4 text-sm font-semibold text-amber-950 hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">Save product</button>
+    </div>
+  </form>
+</div>
+
+<!-- Preview card template -->
+<template id="tpl-image">
+  <li class="rounded-3xl border border-slate-200 bg-white p-3">
+    <div class="aspect-square overflow-hidden rounded-2xl bg-slate-100">
+      <img class="h-full w-full object-cover" alt="">
+    </div>
+    <p data-name class="mt-2 truncate text-xs text-slate-500"></p>
+    <div class="mt-2 flex items-center justify-between gap-2">
+      <label class="flex h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-slate-700">
+        <input type="radio" name="primary_choice" class="h-5 w-5 accent-amber-500">
+        Primary
+      </label>
+      <button type="button" data-remove
+              class="h-11 px-2 text-sm font-semibold text-red-700 hover:text-red-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">Remove</button>
+    </div>
+  </li>
+</template>
+
+<!-- Popup: Company -->
+<dialog id="dlg-company" class="m-auto w-11/12 max-w-md rounded-3xl p-0 backdrop:bg-slate-900/50">
+  <form method="post" data-ajax data-target="id_company" class="p-4 sm:p-6">
+    <h2 class="text-xl font-extrabold tracking-tight text-slate-900">Add company</h2>
+    <label for="new_company_name" class="mt-4 block text-sm font-semibold text-slate-700">Company name</label>
+    <input id="new_company_name" name="name" type="text" maxlength="200" required
+           class="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+    <p data-error role="alert" class="mt-2 hidden text-sm font-semibold text-red-700"></p>
+    <div class="mt-6 flex items-center justify-end gap-2">
+      <button type="button" data-close class="h-11 px-2 text-sm font-semibold text-amber-800 hover:text-amber-950">Cancel</button>
+      <button type="submit" class="h-11 rounded-full bg-amber-400 px-4 text-sm font-semibold text-amber-950 hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Popup: HSN -->
+<dialog id="dlg-hsn" class="m-auto w-11/12 max-w-md rounded-3xl p-0 backdrop:bg-slate-900/50">
+  <form method="post" data-ajax data-target="id_hsn" class="p-4 sm:p-6">
+    <h2 class="text-xl font-extrabold tracking-tight text-slate-900">Add HSN</h2>
+    <label for="new_hsn_number" class="mt-4 block text-sm font-semibold text-slate-700">HSN number</label>
+    <input id="new_hsn_number" name="number" type="number" inputmode="numeric" required
+           class="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+    <label for="new_hsn_gst" class="mt-4 block text-sm font-semibold text-slate-700">GST rate</label>
+    <select id="new_hsn_gst" name="gst" required
+            class="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+      <option value="0">0%</option>
+      <option value="5" selected>5%</option>
+      <option value="12">12%</option>
+      <option value="18">18%</option>
+      <option value="24">24%</option>
+    </select>
+    <p data-error role="alert" class="mt-2 hidden text-sm font-semibold text-red-700"></p>
+    <div class="mt-6 flex items-center justify-end gap-2">
+      <button type="button" data-close class="h-11 px-2 text-sm font-semibold text-amber-800 hover:text-amber-950">Cancel</button>
+      <button type="submit" class="h-11 rounded-full bg-amber-400 px-4 text-sm font-semibold text-amber-950 hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Popup: Type -->
+<dialog id="dlg-type" class="m-auto w-11/12 max-w-md rounded-3xl p-0 backdrop:bg-slate-900/50">
+  <form method="post" data-ajax data-target="id_type" class="p-4 sm:p-6">
+    <h2 class="text-xl font-extrabold tracking-tight text-slate-900">Add type</h2>
+    <label for="new_type_name" class="mt-4 block text-sm font-semibold text-slate-700">Type name</label>
+    <input id="new_type_name" name="name" type="text" maxlength="200" required
+           class="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base text-slate-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+    <p data-error role="alert" class="mt-2 hidden text-sm font-semibold text-red-700"></p>
+    <div class="mt-6 flex items-center justify-end gap-2">
+      <button type="button" data-close class="h-11 px-2 text-sm font-semibold text-amber-800 hover:text-amber-950">Cancel</button>
+      <button type="submit" class="h-11 rounded-full bg-amber-400 px-4 text-sm font-semibold text-amber-950 hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  // ---------- Popups ----------
+  document.querySelectorAll('[data-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = document.getElementById(btn.dataset.open);
+      dlg.showModal();
+      var first = dlg.querySelector('input:not([type=hidden]), select');
+      if (first) first.focus();
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function (btn) {
+    btn.addEventListener('click', function () { btn.closest('dialog').close(); });
+  });
+  document.querySelectorAll('form[data-ajax]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var errorBox = form.querySelector('[data-error]');
+      errorBox.classList.add('hidden');
+      var data = new FormData(form);
+      var label = form.dataset.target === 'id_hsn'
+        ? data.get('number') + ' (GST ' + data.get('gst') + '%)'
+        : String(data.get('name')).trim();
+      var select = document.getElementById(form.dataset.target);
+      var exists = Array.from(select.options).some(function (o) { return o.value === label; });
+      if (exists) {
+        errorBox.textContent = 'Error: this entry already exists.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      select.add(new Option(label, label, true, true));
+      form.reset();
+      form.closest('dialog').close();
+    });
+  });
+
+  // ---------- Image preview ----------
+  var input = document.getElementById('id_images');
+  var grid = document.getElementById('preview-grid');
+  var tpl = document.getElementById('tpl-image');
+  var errorEl = document.getElementById('image-error');
+  var primaryField = document.getElementById('primary-index');
+  var files = new DataTransfer();
+  var primary = 0;
+
+  function sync() {
+    input.files = files.files;
+    primaryField.value = primary;
+  }
+
+  function render() {
+    grid.querySelectorAll('img').forEach(function (img) { URL.revokeObjectURL(img.src); });
+    grid.innerHTML = '';
+    Array.from(files.files).forEach(function (file, i) {
+      var node = tpl.content.firstElementChild.cloneNode(true);
+      var img = node.querySelector('img');
+      img.src = URL.createObjectURL(file);
+      img.alt = file.name;
+      node.querySelector('[data-name]').textContent = file.name;
+      var radio = node.querySelector('input[type=radio]');
+      radio.checked = (i === primary);
+      radio.addEventListener('change', function () { primary = i; sync(); });
+      node.querySelector('[data-remove]').addEventListener('click', function () {
+        var next = new DataTransfer();
+        Array.from(files.files).forEach(function (f, j) { if (j !== i) next.items.add(f); });
+        files = next;
+        if (primary === i) primary = 0;
+        else if (primary > i) primary -= 1;
+        sync(); render();
+      });
+      grid.appendChild(node);
+    });
+  }
+
+  input.addEventListener('change', function () {
+    Array.from(input.files).forEach(function (f) {
+      if (f.type.indexOf('image/') === 0) files.items.add(f);
+    });
+    errorEl.classList.add('hidden');
+    sync(); render();
+  });
+
+  document.getElementById('product-form').addEventListener('submit', function (e) {
+    if (files.files.length === 0) {
+      e.preventDefault();
+      errorEl.classList.remove('hidden');
+      errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    e.preventDefault();
+    document.getElementById('saved-note').classList.remove('hidden');
+  });
+})();
+</script>
+{% endblock %}
