@@ -30,7 +30,7 @@ class Creditor(Party):
         return count
 class PurchaseInvoice(models.Model):
     date = models.DateField(default=datetime.date.today)
-    purchase_code = models.CharField(max_length=10)
+    purchase_code = models.CharField(max_length=20)
     creditor = models.ForeignKey(Creditor, on_delete=models.CASCADE, related_name='PurchaseInvoice', null=True)
     is_paid = models.BooleanField(default=False)
 
@@ -121,7 +121,7 @@ class BatchItem (models.Model):
     @property
     def amount (self):
         return (
-            self.cost() * self.quantity
+            self.cost() * (self.quantity+self.free_quantity)
         )
 
     def final_rate (self):
