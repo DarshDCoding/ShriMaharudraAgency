@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}Add product{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-16 lg:px-8">
+
+  <header>
+    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Add product</h1>
+    <p class="mt-2 text-sm text-slate-600">
+      Fill in the details below. Fields marked <span class="font-bold text-red-700" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.
+    </p>
+  </header>
+
+  <form method="post" enctype="multipart/form-data" class="mt-8 space-y-6">
+    {% csrf_token %}
+
+    {% if form.errors %}
+    <div role="alert" class="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900">
+      <svg class="h-6 w-6 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-8-5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-1.5 0v-4.5A.75.75 0 0 1 10 5Zm0 10a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />
+      </svg>
+      <div class="min-w-0">
+        <p class="text-sm font-semibold">Please fix the highlighted fields and try again.</p>
+        {% for error in form.non_field_errors %}<p class="mt-1 text-sm">{{ error }}</p>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- 1. Product details -->
+    <section aria-labelledby="details-heading" class="rounded-3xl border border-slate-200 bg-white p-4 sm:p-6">
+      <h2 id="details-heading" class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Product details</h2>
+      <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          {% include "components/form_field.html" with field=form.name %}
+        </div>
+        {% include "components/form_field.html" with field=form.packing %}
+        {% include "components/form_field.html" with field=form.units %}
+      </div>
+      <datalist id="units-list">
+        <option value="Strip"></option>
+        <option value="Box"></option>
+        <option value="Bottle"></option>
+        <option value="Vial"></option>
+        <option value="Tube"></option>
+        <option value="Packet"></option>
+        <option value="Piece"></option>
+      </datalist>
+    </section>
+
+    <!-- 2. Classification (each has a popup to add a new one) -->
+    <section aria-labelledby="class-heading" class="rounded-3xl border border-slate-200 bg-white p-4 sm:p-6">
+      <h2 id="class-heading" class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Classification</h2>
+      <p class="mt-1 text-sm text-slate-600">Pick from the list, or add a new one without leaving this page.</p>
+      <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          {% include "components/form_field.html" with field=form.company add="company-modal" add_label="Add new company" %}
+        </div>
+        {% include "components/form_field.html" with field=form.type add="type-modal" add_label="Add new type" %}
+        {% include "components/form_field.html" with field=form.hsn add="hsn-modal" add_label="Add new HSN code" %}
+      </div>
+    </section>
+
+    <!-- 3. Image and availability -->
+    <section aria-labelledby="media-heading" class="rounded-3xl border border-slate-200 bg-white p-4 sm:p-6">
+      <h2 id="media-heading" class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Image and availability</h2>
+
+      <div class="mt-4">
+        <p class="mb-2 text-sm font-semibold text-slate-800">{{ form.image.label }}</p>
+        <div class="flex items-center gap-4">
+          <div class="aspect-square w-28 shrink-0 overflow-hidden rounded-2xl bg-amber-100">
+            <div data-image-placeholder class="flex h-full w-full items-center justify-center text-xs font-semibold text-amber-900">400×400</div>
+            <img data-image-img alt="Selected product image preview" class="hidden h-full w-full object-cover">
+          </div>
+          <div class="min-w-0">
+            <label for="{{ form.image.id_for_label }}"
+                   class="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-within:ring-4 focus-within:ring-amber-500/50">
+              Choose image
+              {{ form.image }}
+            </label>
+            <p data-image-name class="mt-1 truncate text-xs font-medium text-slate-700"></p>
+            <button type="button" data-image-clear
+                    class="hidden h-11 items-center px-2 text-sm font-semibold text-amber-800 hover:text-amber-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+              Remove image
+            </button>
+          </div>
+        </div>
+        <p id="{{ form.image.auto_id }}_help" class="mt-2 text-xs text-slate-500">{{ form.image.help_text }}</p>
+        {% include "components/field_errors.html" with field=form.image %}
+      </div>
+
+      <div class="mt-6">
+        <label for="{{ form.is_available.id_for_label }}"
+               class="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+          {{ form.is_available }}
+          <span class="min-w-0">
+            <span class="block text-sm font-semibold text-slate-800">{{ form.is_available.label }}</span>
+            <span class="block text-xs text-slate-500">{{ form.is_available.help_text }}</span>
+          </span>
+        </label>
+        {% include "components/field_errors.html" with field=form.is_available %}
+      </div>
+    </section>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:justify-end">
+      <button type="submit"
+              class="inline-flex h-11 w-full items-center justify-center rounded-full bg-amber-400 px-6 text-sm font-semibold text-amber-950 hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-950/30 sm:w-auto">
+        Save product
+      </button>
+    </div>
+  </form>
+</div>
+
+{# Popups live OUTSIDE the product <form> (nested forms are invalid HTML). #}
+{% include "components/quick_add_modal.html" with id="company-modal" kind="company" title="Add company" description="Add a new company. It will be selected for this product." form=company_form target=form.company.id_for_label save_label="Save company" %}
+{% include "components/quick_add_modal.html" with id="type-modal" kind="type" title="Add type" description="Add a new product type. It will be selected for this product." form=type_form target=form.type.id_for_label save_label="Save type" %}
+{% include "components/quick_add_modal.html" with id="hsn-modal" kind="hsn" title="Add HSN code" description="Add a new HSN code with its GST rate. It will be selected for this product." form=hsn_form target=form.hsn.id_for_label save_label="Save HSN code" %}
+
+<script>
+(function () {
+  "use strict";
+  let body = document.body;
+
+  /* ---------- Popups ---------- */
+  function openModal(dialog) {
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    body.classList.add("overflow-hidden");
+    let first = dialog.querySelector("input:not([type=hidden]), select");
+    if (first) first.focus();
+  }
+  function closeModal(dialog) {
+    if (dialog && dialog.open) dialog.close();
+  }
+
+  document.addEventListener("click", function (e) {
+    let opener = e.target.closest("[data-modal-open]");
+    if (opener) {
+      openModal(document.getElementById(opener.getAttribute("data-modal-open")));
+      return;
+    }
+    let closer = e.target.closest("[data-modal-close]");
+    if (closer) closeModal(closer.closest("dialog"));
+  });
+
+  document.querySelectorAll("dialog[data-modal]").forEach(function (dialog) {
+    let downOnBackdrop = false;
+    // Close on backdrop click, but not when a text selection drag ends outside the panel.
+    dialog.addEventListener("pointerdown", function (e) { downOnBackdrop = e.target === dialog; });
+    dialog.addEventListener("click", function (e) {
+      if (downOnBackdrop && e.target === dialog) closeModal(dialog);
+      downOnBackdrop = false;
+    });
+    dialog.addEventListener("close", function () { body.classList.remove("overflow-hidden"); });
+  });
+
+  /* Re-open a popup that came back from the server with errors */
+  document.querySelectorAll("dialog[data-open-on-load]").forEach(openModal);
+
+  /* ---------- Quick-add submit hook (no endpoint wired yet) ---------- */
+  document.querySelectorAll("form[data-quick-add]").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // runs only after the browser's own required/min/max checks pass
+      document.dispatchEvent(new CustomEvent("quickadd:submit", {
+        detail: { kind: form.dataset.quickAdd, form: form, data: new FormData(form) }
+      }));
+    });
+  });
+
+  /* After a new record is saved: add it to the <select>, pick it, close the popup */
+  window.QuickAdd = {
+    open: function (id) { openModal(document.getElementById(id)); },
+    close: function (id) { closeModal(document.getElementById(id)); },
+    addOption: function (kind, value, label) {
+      let form = document.querySelector('form[data-quick-add="' + kind + '"]');
+      if (!form) return;
+      let select = document.getElementById(form.dataset.targetSelect);
+      if (select) {
+        select.add(new Option(label, value, true, true));
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      form.reset();
+      closeModal(form.closest("dialog"));
+      if (select) select.focus();
+    }
+  };
+
+  /* ---------- Image preview ---------- */
+  let input = document.querySelector("[data-image-input]");
+  if (input) {
+    let img = document.querySelector("[data-image-img]");
+    let placeholder = document.querySelector("[data-image-placeholder]");
+    let clearBtn = document.querySelector("[data-image-clear]");
+    let nameEl = document.querySelector("[data-image-name]");
+    let objectUrl = null;
+
+    let reset = function () {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = null;
+      img.removeAttribute("src");
+      img.classList.add("hidden");
+      placeholder.classList.remove("hidden");
+      clearBtn.classList.add("hidden");
+      nameEl.textContent = "";
+    };
+
+    input.addEventListener("change", function () {
+      let file = input.files && input.files[0];
+      if (!file || file.type.indexOf("image/") !== 0) {
+        input.value = "";
+        reset();
+        return;
+      }
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = URL.createObjectURL(file);
+      img.src = objectUrl;
+      img.classList.remove("hidden");
+      placeholder.classList.add("hidden");
+      clearBtn.classList.remove("hidden");
+      nameEl.textContent = file.name;
+    });
+
+    clearBtn.addEventListener("click", function () {
+      input.value = "";
+      reset();
+    });
+  }
+})();
+</script>
+{% endblock %}

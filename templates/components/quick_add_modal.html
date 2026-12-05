@@ -1,0 +1,44 @@
+{% comment %}
+Centered popup with blurred page behind it (native <dialog>: focus trap + Esc built in).
+Params: id, kind, title, description, form, target (id of the <select> to fill), save_label
+{% endcomment %}
+<dialog id="{{ id }}" data-modal {% if form.errors %}data-open-on-load{% endif %}
+        aria-labelledby="{{ id }}-title" aria-describedby="{{ id }}-desc"
+        class="m-0 h-full max-h-none w-full max-w-none items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm open:flex">
+  <div class="max-h-full w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 shadow-xl sm:p-6">
+
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <h2 id="{{ id }}-title" class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">{{ title }}</h2>
+        <p id="{{ id }}-desc" class="mt-1 text-sm text-slate-600">{{ description }}</p>
+      </div>
+      <button type="button" data-modal-close aria-label="Close"
+              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+        </svg>
+      </button>
+    </div>
+
+    <form method="post" data-quick-add="{{ kind }}" data-target-select="{{ target }}" class="mt-4">
+      {% csrf_token %}
+      <div class="space-y-4">
+        {% for field in form %}
+          {% include "components/form_field.html" with field=field %}
+        {% endfor %}
+      </div>
+
+      <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
+        <button type="button" data-modal-close
+                class="h-11 px-2 text-sm font-semibold text-amber-800 hover:text-amber-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/50">
+          Cancel
+        </button>
+        <button type="submit"
+                class="inline-flex h-11 items-center justify-center rounded-full bg-amber-400 px-6 text-sm font-semibold text-amber-950 hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-950/30">
+          {{ save_label }}
+        </button>
+      </div>
+    </form>
+
+  </div>
+</dialog>
